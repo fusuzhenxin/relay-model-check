@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="replica-site" content="model-check-org"><!-- Google tag (gtag.js) -->
+  
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude API 中转真伪检测｜Claude 3.5 Sonnet / 3.7 / Opus 掉包与缓存验真 - 模型检测站</title>
+  <meta name="description" content="专为 Anthropic Claude 打造的第三方 API 中转检测通道。一键排查 Haiku 冒充 Sonnet、Prompt Caching 虚标、Extended Thinking 思考流截断与 max_tokens 异常，密钥零留存安全保障。">
+  <meta name="keywords" content="Claude API中转站检测, Claude模型验真, Claude 3.5 Sonnet掉包检测, Claude 3.7 Sonnet, Haiku冒充Sonnet, Prompt Caching真实生效检测, Extended Thinking思考流校验, Anthropic API检测">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+  <!-- Search Engine Verifications -->
+  
+  
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="模型检测站 Model Check">
+  <meta property="og:title" content="Claude API 中转真伪检测｜Claude 3.5 Sonnet 掉包与缓存验真">
+  <meta property="og:description" content="专为 Anthropic Claude 打造的第三方 API 中转检测通道。排查 Haiku 冒充 Sonnet、Prompt Caching 虚标与思考流截断。">
+  
+  <meta property="og:image" content="../static/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@modelcheck">
+  <meta name="twitter:title" content="Claude API 中转真伪检测｜Claude 3.5 Sonnet 掉包与缓存验真">
+  <meta name="twitter:description" content="专为 Anthropic Claude 打造的第三方 API 中转检测通道。排查 Haiku 冒充 Sonnet、Prompt Caching 虚标与思考流截断。">
+  <meta name="twitter:image" content="../static/og-image.png">
+  
+  <link rel="stylesheet" href="../static/style.css">
+  
+<link rel="stylesheet" href="../css/extra.css"><link rel="canonical" href="https://fusuzhenxin.github.io/relay-model-check/claude/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-model-check/claude/">
+</head>
+<body class="theme-claude"><script src="/relay-model-check/pages-runtime.js"></script>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="模型检测站首页"><img src="../favicon.svg" alt="" width="36" height="36"><span><strong>模型检测站</strong><small>MODEL CHECK</small></span></a>
+      <button class="site-menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">菜单</button>
+      <nav id="site-menu" aria-label="主导航">
+        <a data-nav-section="home" href="../index.html">首页</a>
+        <a data-nav-section="sites" href="../sites/index.html">站点</a>
+        <a data-nav-section="blog" href="../blog/index.html">博客</a>
+        <a href="https://github.com/dufeisolo/model-check-core" target="_blank" rel="noopener noreferrer">开源</a>
+      </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">
+      <svg class="sun-icon" viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      <svg class="moon-icon" viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
+    </div>
+  </header>
+
+  <main class="landing-page-wrapper">
+    <!-- 痛点曝光与鉴别原理 Banner -->
+    <div class="landing-hero">
+      <div class="landing-hero-inner">
+        <span class="model-brand-pill pill-claude">
+          <svg width="14" height="14" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V18h-2v-1.07A6 6 0 0 1 6.07 12H5v-2h1.07A6 6 0 0 1 11 4.07V3h2v1.07A6 6 0 0 1 18.93 10H20v2h-1.07A6 6 0 0 1 13 16.93z"></path></svg>
+          Anthropic Claude 专项鉴别通道
+        </span>
+        <h1>Claude API 中转站<span>模型真伪检测与防掉包验证</span></h1>
+        <p class="landing-hero-subtitle">
+          严防 Haiku 冒充 Sonnet 牟取 80% 暴利差价 · 实测 Prompt Caching 真实优惠生效 · 验证 Extended Thinking 思考流签名与 max_tokens 完整性
+        </p>
+
+        <div class="landing-stats-bar">
+          <div class="stat-item">
+            <small>近期 Sonnet 掉包检出率</small>
+            <strong class="stat-risk-high">68.4%</strong>
+          </div>
+          <div class="stat-item">
+            <small>Claude 专项判别探针</small>
+            <strong>12 组特征</strong>
+          </div>
+          <div class="stat-item">
+            <small>Prompt Caching 虚标率</small>
+            <strong class="stat-risk-amber">41.2%</strong>
+          </div>
+          <div class="stat-item">
+            <small>安全原则</small>
+            <strong style="color: var(--green);">内存即焚 0 留存</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 核心工作台：左侧表单，右侧原理 -->
+    <div class="landing-content-layout">
+      <div class="landing-form-card">
+        <div class="form-card-header">
+          <h2>Claude API 一键验真测试</h2>
+          <span class="form-preset-badge">已预设 Claude 3.5 Sonnet 探针</span>
+        </div>
+
+        <form id="claude-test-form">
+          <div class="field-group">
+            <div class="field-label">
+              <label for="claude-base-url">API 地址 (Base URL)</label>
+              <span class="hint">支持 OpenAI 兼容格式或 Anthropic 原生格式</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="url" id="claude-base-url" class="text-input" placeholder="https://api.your-relay.com/v1" value="https://api.one-api-middleman.com/v1" required>
+            </div>
+            <div class="input-helper">💡 提示：系统将自动测试 <code>/v1/messages</code> 与 <code>/v1/chat/completions</code> 兼容度</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <label for="claude-api-key">API Key</label>
+              <span class="hint" style="color: var(--green);">严格 0 留存安全保障</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="password" id="claude-api-key" class="text-input" placeholder="sk-ant-... 或 Bearer 令牌" value="sk-ant-api03-test-token-safe-zero-retention" required>
+            </div>
+            <div class="input-helper">🔐 密钥仅在当前检测请求的单次内存生命周期中使用，绝不落盘、不记日志</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <label for="claude-model-name">检测声明模型 (Declared Model)</label>
+              <span class="hint">默认填入高频易调包型号</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="claude-model-name" class="text-input" value="claude-3-5-sonnet-20241022" required>
+            </div>
+            <div class="preset-chips-row">
+              <span class="preset-label">快捷切换：</span>
+              <button type="button" class="model-chip-btn active">Sonnet 3.5 (20241022)</button>
+              <button type="button" class="model-chip-btn">Claude 3.7 Sonnet</button>
+              <button type="button" class="model-chip-btn">Haiku 3.5</button>
+              <button type="button" class="model-chip-btn">Claude 3 Opus</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary-detect" id="claude-btn-submit">
+              <span>⚡ 开始 Claude 专属深度验真</span>
+            </button>
+            <button type="button" class="btn-secondary-demo">
+              填入掉包测试用例
+            </button>
+          </div>
+        </form>
+
+        <!-- 检测反馈卡片 -->
+        <div id="claude-sim-box" class="simulation-result-box" style="display: none;">
+          <div class="sim-header">
+            <span class="sim-status" id="claude-sim-status">
+              <i class="live-indicator"></i> 正在执行 Claude 专项深度探针...
+            </span>
+            <span style="font-size: 11px; color: var(--quiet);" id="claude-sim-time">耗时 1.2s</span>
+          </div>
+          <div class="sim-progress-steps" id="claude-sim-steps" style="display: grid; gap: 8px; font-size: 12px; margin-top: 10px;"></div>
+          <div id="claude-sim-verdict" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px;"></div>
+        </div>
+
+        <div class="security-notice-box">
+          <svg viewbox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"></path></svg>
+          <span>Zero Retention 承诺：测试过程严格遵循临时探测协议，建议随时在供应商处吊销测试令牌。</span>
+        </div>
+      </div>
+
+      <!-- 右侧：Claude 鉴别原理与探针一览 -->
+      <div class="landing-aside-panel">
+        <div class="info-card">
+          <h3>🔍 平台如何精准识别 Claude 调包？</h3>
+          <ul class="probe-feature-list">
+            <li class="probe-feature-item">
+              <span class="icon">L1</span>
+              <div>
+                <strong>Anthropic 原生响应头与协议回显</strong>
+                <span>测试 <code>anthropic-version</code> 头部及 messages 响应结构，拦截粗糙的 OpenAI 转换中间件漏洞。</span>
+              </div>
+            </li>
+            <li class="probe-feature-item">
+              <span class="icon">L2</span>
+              <div>
+                <strong>Prompt Caching 真实计费与两轮延迟差</strong>
+                <span>短间隔发送长 Prompt，对比 <code>cache_read_input_tokens</code> 回显与首包时间（TTFT），识别虚标缓存假生效。</span>
+              </div>
+            </li>
+            <li class="probe-feature-item">
+              <span class="icon">L2</span>
+              <div>
+                <strong>Extended Thinking 思考流签名校验</strong>
+                <span>检测 <code>thinking</code> 块输出结构与签名，排查中转站用普通 Prompt 假冒思考流或直接截断。</span>
+              </div>
+            </li>
+            <li class="probe-feature-item">
+              <span class="icon">L3</span>
+              <div>
+                <strong>SVG 矢量精细绘制与复杂代数推理</strong>
+                <span>下发 Claude 3.5 Sonnet 标志性 SVG 代码生成评测用例，弱模型（Haiku/量化模型）会出现明显的图层重叠与语法崩溃。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>💡 为什么中转站最喜欢掉包 Claude？</h3>
+          <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">
+            官方定价中，Claude 3.5 Sonnet 输入 $3/M、输出 $15/M，而 Haiku 仅需 $0.80/M 与 $4.00/M（差价达 73%~80%）。
+            部分不良中转服务商将默认路由直接重定向至 Haiku，普通闲聊很难察觉，但在长文本推理、代码重构与工具调用中会导致工程级故障。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 常见伪造手法速查表 -->
+    <div class="cheat-sheet-section">
+      <div class="cheat-sheet-header">
+        <div>
+          <h3>Claude 常见伪造与中转偷工套路速查</h3>
+          <p>根据千万级真实检测数据沉淀的典型欺瞒手法对照表</p>
+        </div>
+      </div>
+      <div class="cheat-table-wrapper">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>伪造手段 / 套路</th>
+              <th>暴利动机</th>
+              <th>真实正品表现 (Genuine)</th>
+              <th>调包/掺水仿冒特征 (Fake)</th>
+              <th>ModelCheck 检出手段</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="scheme-name">
+                  <span class="danger-badge">高发 P0</span> Haiku 偷换 Sonnet 3.5
+                </div>
+              </td>
+              <td><span class="motive-badge">省成本 75%</span></td>
+              <td>复杂长上下文精准遵循，高质量原生 SVG 代码，极其严谨的代码类型系统。</td>
+              <td>代数推理跳步、复杂代码语法幻觉、中文长文本理解力骤降。</td>
+              <td>L3 矢量几何 SVG 渲染与逆向格式极限测试</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="scheme-name">
+                  <span class="danger-badge">欺诈 P0</span> Prompt Caching 虚标
+                </div>
+              </td>
+              <td><span class="motive-badge">全额扣除不减免</span></td>
+              <td>首包延迟直降 70%~90%，返回 <code>cache_read_input_tokens</code> 且正确扣减。</td>
+              <td>延迟与冷请求无异，接口返回伪造的缓存用量但实际走全量运算。</td>
+              <td>两轮动态高熵前缀注入与延迟差比对探针</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="scheme-name">
+                  <span class="danger-badge">缺陷 P1</span> Thinking 思考流截断
+                </div>
+              </td>
+              <td><span class="motive-badge">节约网关宽带算力</span></td>
+              <td>完整的 <code>thinking</code> 思考过程、包含 <code>signature</code> 且按流式实时输出。</td>
+              <td>静默丢弃思考内容直接返回结果，或使用静态模版假装在思考。</td>
+              <td>思考块块级结构校验与流式签名合规测试</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="scheme-name">
+                  <span class="danger-badge">限流 P2</span> Max Tokens 单次强制截断
+                </div>
+              </td>
+              <td><span class="motive-badge">防止单次长文本消耗</span></td>
+              <td>Sonnet 3.5 支持单次最大 8192 tokens 完整输出不截断。</td>
+              <td>生成到达 2048 或 4096 tokens 时无故断流报 <code>stop</code>。</td>
+              <td>超长上下文输出极限压力压测探针</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 落地页底部内链与 SEO 面包屑闭环 -->
+    <div class="landing-footer-loop">
+      <nav class="seo-breadcrumbs" aria-label="面包屑导航">
+        <a href="../index.html">首页</a>
+        <span>/</span>
+        <a href="../blog/index.html">技术专栏</a>
+        <span>/</span>
+        <span style="color: var(--text-strong);">Claude 验真专区</span>
+      </nav>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="../blog/model-substitution-data-report-2026/index.html" class="back-home-link">
+          📖 参考：2026大模型API中转调包态势分析报告 →
+        </a>
+        <a href="../blog/prompt-caching-cost-and-truth/index.html" class="back-home-link">
+          📖 参考：Prompt Caching与长上下文验真指南 →
+        </a>
+        <a href="../index.html" class="back-home-link">
+          🏠 返回通用检测首页 →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>模型检测站</strong><span>独立的第三方中转站检测平台</span></div>
+    <p>同一运营方的 AI API 服务平台<br>© 2026 Model Check · <a href="https://github.com/dufeisolo/model-check-core" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">GitHub 开源核心</a> · fusuzhenxin.github.io/relay-model-check</p>
+  </footer>
+
+  
+  
+
+<script src="../js/shared.js" data-root="../"></script><aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-model-check/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

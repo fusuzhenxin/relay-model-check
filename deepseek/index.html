@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="replica-site" content="model-check-org"><!-- Google tag (gtag.js) -->
+  
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek-R1 / V3 API 中转真伪检测｜DeepSeek 思考流与推理链验真 - 模型检测站</title>
+  <meta name="description" content="专为 DeepSeek-R1 与 DeepSeek-V3 打造的第三方 API 中转检测通道。深度排查 reasoning_content 思考流截断、蒸馏量化小模型冒充 671B 满血版、Prompt 伪造思考流，密钥零留存安全保障。">
+  <meta name="keywords" content="DeepSeek API中转检测, DeepSeek-R1验真, DeepSeek-V3中转站, reasoning_content思考流截断, DeepSeek满血版检测, 671B冒充检测, 思考模型防掉包">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+  <!-- Search Engine Verifications -->
+  
+  
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="模型检测站 Model Check">
+  <meta property="og:title" content="DeepSeek-R1 / V3 API 中转真伪检测｜DeepSeek 思考流与推理链验真">
+  <meta property="og:description" content="专为 DeepSeek-R1 / V3 打造的第三方 API 中转检测通道。排查 reasoning_content 思考流截断与量化小模型冒充 671B 满血版。">
+  
+  <meta property="og:image" content="../static/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@modelcheck">
+  <meta name="twitter:title" content="DeepSeek-R1 / V3 API 中转真伪检测｜DeepSeek 思考流与推理链验真">
+  <meta name="twitter:description" content="专为 DeepSeek-R1 / V3 打造的第三方 API 中转检测通道。排查 reasoning_content 思考流截断与量化小模型冒充 671B 满血版。">
+  <meta name="twitter:image" content="../static/og-image.png">
+  
+  <link rel="stylesheet" href="../static/style.css">
+  
+<link rel="stylesheet" href="../css/extra.css"><link rel="canonical" href="https://fusuzhenxin.github.io/relay-model-check/deepseek/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-model-check/deepseek/">
+</head>
+<body class="theme-deepseek"><script src="/relay-model-check/pages-runtime.js"></script>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="模型检测站首页"><img src="../favicon.svg" alt="" width="36" height="36"><span><strong>模型检测站</strong><small>MODEL CHECK</small></span></a>
+      <button class="site-menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">菜单</button>
+      <nav id="site-menu" aria-label="主导航">
+        <a data-nav-section="home" href="../index.html">首页</a>
+        <a data-nav-section="sites" href="../sites/index.html">站点</a>
+        <a data-nav-section="blog" href="../blog/index.html">博客</a>
+        <a href="https://github.com/dufeisolo/model-check-core" target="_blank" rel="noopener noreferrer">开源</a>
+      </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">
+      <svg class="sun-icon" viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      <svg class="moon-icon" viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
+    </div>
+  </header>
+
+  <main class="landing-page-wrapper">
+    <!-- 痛点曝光与鉴别原理 Banner -->
+    <div class="landing-hero">
+      <div class="landing-hero-inner">
+        <span class="model-brand-pill pill-deepseek">
+          <svg width="14" height="14" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"></path></svg>
+          DeepSeek-R1 / V3 专项鉴别通道
+        </span>
+        <h1>DeepSeek-R1 / V3 API <span>中转真伪与思考流检测</span></h1>
+        <p class="landing-hero-subtitle">
+          深度排查 reasoning_content 思考流截断 · 杜绝开源小模型量化冒充 671B 满血版 · 验证真实链式思维与数学逻辑
+        </p>
+
+        <div class="landing-stats-bar">
+          <div class="stat-item">
+            <small>R1 思考流截断率</small>
+            <strong class="stat-risk-high">54.2%</strong>
+          </div>
+          <div class="stat-item">
+            <small>量化小模型冒充率</small>
+            <strong class="stat-risk-amber">36.7%</strong>
+          </div>
+          <div class="stat-item">
+            <small>DeepSeek 专属探针</small>
+            <strong>9 组判别维度</strong>
+          </div>
+          <div class="stat-item">
+            <small>安全承诺</small>
+            <strong style="color: var(--green);">密钥 0 留存</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 核心工作台：左侧表单，右侧原理 -->
+    <div class="landing-content-layout">
+      <div class="landing-form-card">
+        <div class="form-card-header">
+          <h2>DeepSeek API 一键验真测试</h2>
+          <span class="form-preset-badge">已预设 deepseek-reasoner (R1) 探针</span>
+        </div>
+
+        <form id="deepseek-test-form">
+          <div class="field-group">
+            <div class="field-label">
+              <label for="deepseek-base-url">API 地址 (Base URL)</label>
+              <span class="hint">支持官方或各类第三方聚合网关</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="url" id="deepseek-base-url" class="text-input" placeholder="https://api.deepseek.com/v1" value="https://api.deepseek-relay-hub.com/v1" required>
+            </div>
+            <div class="input-helper">💡 提示：系统将测试 <code>/v1/chat/completions</code> 流式分块与 <code>reasoning_content</code> 字段</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <label for="deepseek-api-key">API Key</label>
+              <span class="hint" style="color: var(--green);">内存即焚保障</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="password" id="deepseek-api-key" class="text-input" placeholder="sk-..." value="sk-deepseek-test-key-demo-secured" required>
+            </div>
+            <div class="input-helper">🔐 密钥仅在当前检测请求的单次内存生命周期中使用，绝不落盘、不记日志</div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <label for="deepseek-model-name">检测声明模型 (Declared Model)</label>
+              <span class="hint">默认填入推理旗舰型号</span>
+            </div>
+            <div class="input-wrapper">
+              <input type="text" id="deepseek-model-name" class="text-input" value="deepseek-reasoner" required>
+            </div>
+            <div class="preset-chips-row">
+              <span class="preset-label">快捷切换：</span>
+              <button type="button" class="model-chip-btn active">deepseek-reasoner (R1推理)</button>
+              <button type="button" class="model-chip-btn">deepseek-chat (V3常规)</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary-detect" id="deepseek-btn-submit">
+              <span>⚡ 开始 DeepSeek 专属思考流验真</span>
+            </button>
+            <button type="button" class="btn-secondary-demo">
+              填入截断测试用例
+            </button>
+          </div>
+        </form>
+
+        <!-- 检测反馈卡片 -->
+        <div id="deepseek-sim-box" class="simulation-result-box" style="display: none;">
+          <div class="sim-header">
+            <span class="sim-status" id="deepseek-sim-status">
+              <i class="live-indicator"></i> 正在检验 reasoning_content 思考流与推理链...
+            </span>
+            <span style="font-size: 11px; color: var(--quiet);" id="deepseek-sim-time">耗时 0.9s</span>
+          </div>
+          <div class="sim-progress-steps" id="deepseek-sim-steps" style="display: grid; gap: 8px; font-size: 12px; margin-top: 10px;"></div>
+          <div id="deepseek-sim-verdict" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px;"></div>
+        </div>
+
+        <div class="security-notice-box">
+          <svg viewbox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"></path></svg>
+          <span>Zero Retention 承诺：测试密钥绝不存储，完全安全。</span>
+        </div>
+      </div>
+
+      <!-- 右侧：DeepSeek 鉴别原理与探针一览 -->
+      <div class="landing-aside-panel">
+        <div class="info-card">
+          <h3>🔍 DeepSeek-R1 专项鉴别逻辑</h3>
+          <ul class="probe-feature-list">
+            <li class="probe-feature-item">
+              <span class="icon">L1</span>
+              <div>
+                <strong>reasoning_content 原生字段解析</strong>
+                <span>校验流式 chunk 中是否独立输出官方字段，排查中转站将思考过程混在正文 content 或直接过滤。</span>
+              </div>
+            </li>
+            <li class="probe-feature-item">
+              <span class="icon">L2</span>
+              <div>
+                <strong>671B 满血版 vs 蒸馏/量化小模型区分</strong>
+                <span>使用参数化多步代数逻辑与复杂中文博弈题库，量化中间推导步骤，排查用 7B/14B Q4 便宜模型顶替。</span>
+              </div>
+            </li>
+            <li class="probe-feature-item">
+              <span class="icon">L3</span>
+              <div>
+                <strong>Prompt 伪造思考过程识别</strong>
+                <span>部分中转使用普通 chat 模型加上 <code>&lt;think&gt;</code> 模版伪造思考流，通过元指令绕过与温度敏感度比对基准指纹。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>💡 为什么 DeepSeek-R1 容易被中转站搞鬼？</h3>
+          <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">
+            DeepSeek-R1 推理时生成的思考 Token 往往是最终答案的 5~10 倍。中转服务商为了节省显存和下行带宽，
+            经常偷偷配置网关截断思考流、限制 max_tokens，或者直接私自部署只有几十 G 显存的量化蒸馏版本（如 7B/8B），导致模型推理能力大幅塌缩。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DeepSeek 常见欺瞒速查 -->
+    <div class="cheat-sheet-section">
+      <div class="cheat-sheet-header">
+        <div>
+          <h3>DeepSeek-R1 / V3 常见中转套路速查</h3>
+          <p>中转网关在 DeepSeek 热门模型上的典型劣化特征与鉴别方法</p>
+        </div>
+      </div>
+      <div class="cheat-table-wrapper">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>伪造手段 / 套路</th>
+              <th>暴利/降本动机</th>
+              <th>满血正品表现 (671B Genuine)</th>
+              <th>仿冒劣化特征 (Fake / Quantized)</th>
+              <th>ModelCheck 检出手段</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="scheme-name">
+                  <span class="danger-badge">高发 P0</span> 蒸馏/量化小模型冒充
+                </div>
+              </td>
+              <td><span class="motive-badge">省显存 85%+</span></td>
+              <td>671B MoE 满血架构，长链思考自我纠错能力强，多步逻辑严密。</td>
+              <td>推理推导浅尝辄止，遇到复杂约束出现循环死锁或语法幻觉。</td>
+              <td>参数化数学推理逻辑链断层判别矩阵</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="scheme-name">
+                  <span class="danger-badge">高发 P0</span> reasoning_content 剥离
+                </div>
+              </td>
+              <td><span class="motive-badge">省流 70% 宽带</span></td>
+              <td>流式 SSE 逐字返回 <code>reasoning_content</code> 且正文保留。</td>
+              <td>直接缺失思考字段，客户端只看到最终结果或白屏等待后瞬出。</td>
+              <td>SSE 流式分块解析器与字段存在性断言</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="scheme-name">
+                  <span class="danger-badge">欺瞒 P1</span> Prompt 伪造 &lt;think&gt;
+                </div>
+              </td>
+              <td><span class="motive-badge">用便宜 Chat 模型充数</span></td>
+              <td>底层原生输出思考，无多余诱导词；温度调节呈现平滑分布。</td>
+              <td>在 prompt 中注入“请输出思考过程”，回答带有机械化格式死板句。</td>
+              <td>元提示对抗测试与指令边界穿透探针</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="landing-footer-loop">
+      <nav class="seo-breadcrumbs" aria-label="面包屑导航">
+        <a href="../index.html">首页</a>
+        <span>/</span>
+        <a href="../blog/index.html">技术专栏</a>
+        <span>/</span>
+        <span style="color: var(--text-strong);">DeepSeek 验真专区</span>
+      </nav>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="../blog/stream-and-tools-pitfalls/index.html" class="back-home-link">
+          📖 参考：流式传输与工具调用翻车解析 →
+        </a>
+        <a href="../blog/model-verification-methods/index.html" class="back-home-link">
+          📖 参考：大模型API真伪鉴别方法体系 →
+        </a>
+        <a href="../index.html" class="back-home-link">
+          🏠 返回通用检测首页 →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div><strong>模型检测站</strong><span>独立的第三方中转站检测平台</span></div>
+    <p>同一运营方的 AI API 服务平台<br>© 2026 Model Check · <a href="https://github.com/dufeisolo/model-check-core" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">GitHub 开源核心</a> · fusuzhenxin.github.io/relay-model-check</p>
+  </footer>
+
+  
+  
+
+<script src="../js/shared.js" data-root="../"></script><aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-model-check/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

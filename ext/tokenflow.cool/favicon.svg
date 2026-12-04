@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="tf-top" x1="6" y1="4" x2="26" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5A0" />
+      <stop offset="100%" stop-color="#00D9F5" />
+    </linearGradient>
+    <linearGradient id="tf-left" x1="5" y1="12" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D9F5" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="tf-right" x1="27" y1="12" x2="16" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5A0" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <radialGradient id="tf-center-glow" cx="16" cy="16" r="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5A0" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#00D9F5" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#00D9F5" stop-opacity="0" />
+    </radialGradient>
+    <filter id="tf-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background rounded card for contrast in dark/light browser tabs -->
+  <rect width="32" height="32" rx="8" fill="#0B0F19" />
+  <rect width="32" height="32" rx="8" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
+  <circle cx="16" cy="16" r="13" fill="url(#tf-center-glow)" />
+
+  <!-- Isometric TokenFlow Compute Crystal Matrix -->
+  <g filter="url(#tf-glow)">
+    <!-- Top Diamond / Token Cap -->
+    <path d="M16 5.5L25.2 10.8L16 16.1L6.8 10.8L16 5.5Z" fill="url(#tf-top)" />
+    
+    <!-- Left Flow Wing -->
+    <path d="M6 12.6L14.8 17.7V26.5L6 21.4V12.6Z" fill="url(#tf-left)" opacity="0.95" />
+    
+    <!-- Right Flow Wing -->
+    <path d="M26 12.6L17.2 17.7V26.5L26 21.4V12.6Z" fill="url(#tf-right)" opacity="0.9" />
+
+    <!-- Center Stream Core Pulse -->
+    <circle cx="16" cy="16" r="1.8" fill="#FFFFFF" />
+    <path d="M16 12.5V19.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+  </g>
+</svg>

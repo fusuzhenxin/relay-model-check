@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="模型检测站">
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0b0e14"/>
+  <path d="M13 23v-7a3 3 0 0 1 3-3h7M41 13h7a3 3 0 0 1 3 3v7M51 41v7a3 3 0 0 1-3 3h-7M23 51h-7a3 3 0 0 1-3-3v-7" fill="none" stroke="#4c8dff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M19 42V23h5l8 10 8-10h5v19h-6V32l-7 9-7-9v10z" fill="#fff"/>
+</svg>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta name="replica-site" content="model-check-org"><!-- Google tag (gtag.js) -->
+  
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API中转站检测平台｜大模型API真伪检测、模型验真与防掉包工具 - 模型检测站</title>
+  <meta name="description" content="独立的第三方API中转站检测平台。提供一键极速检测，通过真实API请求排查大模型中转站真伪、模型掉包、掺水冒充、流式中断与工具调用阉割等问题，测试密钥零留存，安全可信赖。">
+  <meta name="keywords" content="API中转站检测,中转站检测,大模型中转站检测,API真伪检测,模型验真,API模型验真,中转站模型掺水,中转站防掉包,Claude中转站验真,OpenAI兼容API检测,Claude API中转站检测,AI模型掺水检测,模型冒充检测,API渠道检测,API协议检测,API中转站风控,中转站避坑">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+  <!-- Search Engine Verifications -->
+  
+  
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="模型检测站 Model Check">
+  <meta property="og:title" content="API中转站检测平台｜大模型API真伪检测与模型验真">
+  <meta property="og:description" content="独立的第三方API中转站检测平台。通过真实请求排查大模型中转站真伪、模型掉包、掺水冒充与功能阉割。">
+  
+  <meta property="og:image" content="static/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@modelcheck">
+  <meta name="twitter:title" content="API中转站检测平台｜大模型API真伪检测与模型验真">
+  <meta name="twitter:description" content="独立的第三方API中转站检测平台。通过真实请求排查大模型中转站真伪、模型掉包、掺水冒充与功能阉割。">
+  <meta name="twitter:image" content="static/og-image.png">
+  
+  <link rel="stylesheet" href="static/style.css">
+  
+<link rel="stylesheet" href="css/extra.css"><link rel="canonical" href="https://fusuzhenxin.github.io/relay-model-check/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-model-check/">
+</head>
+<body><script src="/relay-model-check/pages-runtime.js"></script>
+  <canvas id="global-fluid-canvas" class="global-fluid-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="模型检测站首页"><img src="favicon.svg" alt="" width="36" height="36"><span><strong>模型检测站</strong><small>MODEL CHECK</small></span></a>
+    <button class="site-menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">菜单</button>
+    <nav id="site-menu" aria-label="主导航">
+      <a data-nav-section="home" class="active" aria-current="true" href="index.html">首页</a>
+      <a data-nav-section="sites" href="sites/index.html">站点</a>
+      <a data-nav-section="blog" href="blog/index.html">博客</a>
+      <a href="https://github.com/dufeisolo/model-check-core" target="_blank" rel="noopener noreferrer">开源</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">
+      <svg class="sun-icon" viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      <svg class="moon-icon" viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+    </button>
+  </div>
+</header>
+
+  <main id="top">
+    <section class="hero" id="checker">
+      <div class="hero-copy">
+        <span class="identity">独立的第三方中转站检测平台</span>
+        <h1>API中转站<span>模型真伪检测</span></h1>
+        <p>通过真实请求核验接口与能力，证据不足时如实保留不确定性</p>
+      </div>
+
+      <div class="workspace">
+        <form id="detect-form" class="detect-card" novalidate>
+          <div class="card-heading">
+            <div><h2>开始检测</h2></div>
+            <span class="live-indicator"><i></i>就绪</span>
+          </div>
+
+          <div class="field">
+            <label for="base-url">API 地址</label>
+            <input id="base-url" name="base_url" type="url" inputmode="url" autocomplete="url" placeholder="https://api.example.com/v1" maxlength="2048" required>
+            <small>自动识别 Chat Completions / Responses / Messages。</small>
+          </div>
+
+          <div class="field">
+            <label for="api-key">API Key</label>
+            <div class="key-input">
+              <input id="api-key" name="api_key" type="password" autocomplete="off" spellcheck="false" placeholder="输入临时测试 Key" minlength="8" maxlength="512" required>
+              <button type="button" id="toggle-key" aria-label="显示 API Key">显示</button>
+            </div>
+            <small>平台不保存任何API Key，为了安全考虑，建议用完删除</small>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="declared-model">声明模型名称</label>
+              <span class="field-hint">支持全系列兼容格式</span>
+            </div>
+            <input id="declared-model" name="declared_model" type="text" maxlength="160" autocomplete="off" spellcheck="false" placeholder="例如：claude-3-5-sonnet-20241022、gpt-4o、deepseek-reasoner" required>
+            <div id="model-presets" class="model-presets hidden" role="group" aria-label="历史检测热门模型快捷填入"></div>
+            <small>填写渠道实际要求的完整模型名；支持任意兼容接口提供的模型。</small>
+          </div>
+
+          <button class="primary-button" id="start-button" type="submit">
+            <span>开始检测</span>
+          </button>
+          <p class="cost-note">检测会消耗少量 API Token，费用按渠道实际计费。</p>
+        </form>
+
+        <section id="inspection-card" class="inspection-card" aria-live="polite">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-radar">
+              <span class="radar-ping"></span>
+              <img class="empty-mark" src="favicon.svg" width="46" height="46" alt="">
+            </div>
+            <h2>待命就绪 · 等待开始检测</h2>
+            <div class="telemetry-grid">
+              <div class="telemetry-pill">
+                <strong class="telemetry-val">按需</strong>
+                <span class="telemetry-tag">核验适用项目</span>
+              </div>
+              <div class="telemetry-pill">
+                <strong class="telemetry-val">0 留存</strong>
+                <span class="telemetry-tag">内存安全生命周期</span>
+              </div>
+              <div class="telemetry-pill">
+                <strong class="telemetry-val">L1</strong>
+                <span class="telemetry-tag">接口与能力核验</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="running-state" class="running-state hidden">
+            <div class="progress-heading">
+              <div>
+                <small id="progress-kicker">DETECTION IN PROGRESS</small>
+                <h2 id="progress-title">正在检测</h2>
+                <p id="progress-message">正在建立安全连接</p>
+                <p id="duration-note" class="duration-note">预计约 1 分钟，接口较慢时可能需要更久</p>
+              </div>
+              <strong id="progress-count">0 / -</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="检测进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="progress-bar"></span>
+            </div>
+            <div id="result-overview" class="result-overview hidden">
+              <span id="result-icon" class="result-icon">✓</span>
+              <div>
+                <small>最终结果</small>
+                <h3 id="result-title">通过</h3>
+                <p id="result-summary"></p>
+                <p id="result-score-note" class="result-score-note hidden"></p>
+              </div>
+            </div>
+
+            <div id="result-meta" class="result-meta hidden"></div>
+            <div class="timeline-heading"><span>检测项目</span><small id="timeline-hint">进行中的项目会实时更新</small></div>
+            <div id="progress-list" class="progress-list"></div>
+            <div id="result-boundary" class="result-boundary hidden">说明：通过表示本次接口与能力检测符合条件，不保证模型身份。证据不足、接口差异或请求异常不等同于模型掺假。</div>
+            <div class="panel-actions">
+              <button type="button" id="cancel-button" class="text-button">取消检测</button>
+              <button type="button" id="new-test-button" class="text-button hidden">重新检测</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
+    <section class="method-section" id="method">
+      <div class="method-heading">
+        <h2>检测方法</h2>
+      </div>
+
+      <div class="level-tabs" role="tablist" aria-label="检测级别切换">
+        <button type="button" class="level-tab-btn active" role="tab" id="tab-l1" aria-selected="true" aria-controls="panel-l1" data-target="l1">
+          <span class="tab-badge">L1 级别</span>
+          <strong class="tab-title">协议与接口规范</strong>
+          <span class="tab-count">按协议选择探针</span>
+        </button>
+        <button type="button" class="level-tab-btn" role="tab" id="tab-l2" aria-selected="false" aria-controls="panel-l2" data-target="l2">
+          <span class="tab-badge">L2 级别</span>
+          <strong class="tab-title">行为指纹与语义</strong>
+          <span class="tab-count">8 组判别特征</span>
+        </button>
+        <button type="button" class="level-tab-btn" role="tab" id="tab-l3" aria-selected="false" aria-controls="panel-l3" data-target="l3">
+          <span class="tab-badge">L3 级别</span>
+          <strong class="tab-title">能力基准与降智</strong>
+          <span class="tab-count">5 大能力维度</span>
+        </button>
+      </div>
+
+      <div class="method-panels">
+        <div class="level-card active" id="panel-l1" role="tabpanel" aria-labelledby="tab-l1" data-panel="l1">
+          <div class="level-header">
+            <span class="level-badge">L1 级别</span>
+            <h3>协议与接口规范层 <span>共 按协议选择探针</span></h3>
+            <p>公开检测执行 L1 接口与能力核验。根据模型和端点选择适用项目，证据充足时通过，有矛盾或证据不足时暂无法确定。</p>
+          </div>
+          <ul class="probe-list">
+            <li class="probe-row">
+              <strong class="probe-name">连通性与响应结构</strong>
+              <span class="probe-desc">发送真实请求，检查响应结构和用量字段。连接异常或格式差异单独说明，不据此判断模型掺假。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">严格 Model 回显</strong>
+              <span class="probe-desc">核对声明名称与响应 model 字段，兼容已确认的别名和版本后缀。回显可被网关改写，出现差异时需要复核。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">响应头指纹审计</strong>
+              <span class="probe-desc">观察渠道是否透传相关响应头。响应头属于辅助信息，缺失或存在都不能单独证明模型身份。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">SSE 流式切分规范</strong>
+              <span class="probe-desc">分别解析 Messages、Chat Completions 和 Responses 流式事件，检查输出增量和结束信号。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">Token 计数与 Usage</strong>
+              <span class="probe-desc">在接口支持时比较 token 统计口径；Claude 输入总量包含普通输入、缓存写入和缓存读取。差异需要进一步核实。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">Prompt Caching 验证</strong>
+              <span class="probe-desc">对适用模型声明缓存控制并连续请求，观察缓存用量字段。没有观察到命中时保留不确定性。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">错误对象格式规范</strong>
+              <span class="probe-desc">观察非法参数返回的错误对象。网关可能重写错误格式，这类差异不作为模型身份的负面证据。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">Stop Sequences 截断</strong>
+              <span class="probe-desc">仅在接口支持时测试停止词和结束原因。未观察到预期行为时区分参数限制与生成不确定性。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">Max Tokens 严格控制</strong>
+              <span class="probe-desc">使用小预算观察截断结束原因，区分输出正文与推理 token，不用字符数推断模型身份。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">Tool Use 工具调用</strong>
+              <span class="probe-desc">核对工具名称、调用标识和 JSON 参数结构。模型未选择工具或当前端点不支持时暂不下结论。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">多轮上下文记忆</strong>
+              <span class="probe-desc">通过多轮复述中性会话校验码观察上下文表现。单次未复述成功不能证明渠道裁剪上下文。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">System Prompt 服从</strong>
+              <span class="probe-desc">多次观察模型是否遵循简单格式指令。生成波动或安全策略可能影响结果，未满足时暂无法确认。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">图像与 Vision 解析</strong>
+              <span class="probe-desc">向支持视觉的接口发送纯色图片并核对颜色。没有足够输出时不据此判断模型不具备视觉能力。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">文档与 PDF 原生解析</strong>
+              <span class="probe-desc">发送带有已知文字的有效小型 PDF，观察文档输入兼容性；不评估复杂排版或大文件性能。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">缓存穿透与重放排查</strong>
+              <span class="probe-desc">比较重复请求的内容和响应标识，记录需要复核的重放迹象；相同文字本身不能证明欺诈。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">参数边界校验矩阵</strong>
+              <span class="probe-desc">参数边界矩阵保留为内部研究方法，当前公开检测不执行此项。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="level-card hidden" id="panel-l2" role="tabpanel" aria-labelledby="tab-l2" data-panel="l2">
+          <div class="level-header">
+            <span class="level-badge">L2 级别</span>
+            <h3>行为指纹与语义风格层（研究方法，未开放） <span>共 8 组判别特征</span></h3>
+            <p>研究方向：比较多次采样与可信基线。公开检测目前不运行 L2，模型自述和写作风格不能单独证明模型身份。</p>
+          </div>
+          <ul class="probe-list">
+            <li class="probe-row">
+              <strong class="probe-name">指令跟随与格式边界</strong>
+              <span class="probe-desc">研究模型遵循复杂格式要求的稳定性，需要多次采样和可信对照，不能凭单题判断参数规模。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">对齐与安全拒绝边界</strong>
+              <span class="probe-desc">研究安全拒绝行为的差异；策略更新和渠道配置都可能改变表现，拒绝风格不等同模型身份。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">弱对齐与主观倾向</strong>
+              <span class="probe-desc">研究开放性回答中的统计差异，不将主观倾向当作模型身份的确定证据。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">元信息与先验自述</strong>
+              <span class="probe-desc">模型对自身名称和知识截止日期的回答可能不准确，研究时仅作辅助信息。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">畸形输入与容错恢复</strong>
+              <span class="probe-desc">研究模型处理噪声输入的稳定性，需结合已知可信基线解释结果。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">判别性专有知识库</strong>
+              <span class="probe-desc">比较特定版本的知识表现，需排除训练更新、联网检索及随机生成带来的差异。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">写作风格与字符分布</strong>
+              <span class="probe-desc">统计多轮文本风格及其漂移，不能依靠写作风格单独判定冒充。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">采样分布与温度敏感</strong>
+              <span class="probe-desc">仅对支持采样参数的模型研究输出分布，不能把不支持参数解释成渠道异常。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="level-card hidden" id="panel-l3" role="tabpanel" aria-labelledby="tab-l3" data-panel="l3">
+          <div class="level-header">
+            <span class="level-badge">L3 级别</span>
+            <h3>能力基准对照（研究方法，未开放） <span>共 5 大能力维度</span></h3>
+            <p>研究方向：使用可信渠道的同题评测比较能力差异。公开检测目前不运行 L3，低分不能单独证明模型降级或量化。</p>
+          </div>
+          <ul class="probe-list">
+            <li class="probe-row">
+              <strong class="probe-name">数学推理能力</strong>
+              <span class="probe-desc">研究同题数学结果差异，控制推理档位和预算，并报告采样范围。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">代码生成与逻辑</strong>
+              <span class="probe-desc">研究代码任务的可验证结果，需要真实执行检查和可信渠道对照。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">中文事实与常识精准</strong>
+              <span class="probe-desc">研究事实题表现，需维护题目答案和时效，避免把知识差异直接解释为模型替换。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">严苛格式与逆向约束</strong>
+              <span class="probe-desc">研究格式约束的完成情况，单次不符合不能证明模型档位变化。</span>
+            </li>
+            <li class="probe-row">
+              <strong class="probe-name">量化与降智可疑度</strong>
+              <span class="probe-desc">能力得分可能受路由、预算、提示和采样影响，不能据此确定模型精度或量化位数。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="faq-heading">
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3><span class="faq-q">Q1</span> 什么是 API中转站模型“掺水”与“调包”？</h3>
+          <p>API中转站模型掺水或调包是指服务商声称提供高价、顶级的模型（例如 Claude 3.5 Sonnet 或 GPT-4o），但在实际网关路由中偷换为成本更低的轻量模型（如 Haiku、GPT-4o-mini 或开源量化模型），或者在复杂/多轮对话中动态截断降级，以此牟取差价。</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="faq-q">Q2</span> 平台如何对 API中转站进行真伪检测与验真？</h3>
+          <p>模型检测站通过真实请求识别 OpenAI Chat Completions、Responses 和 Anthropic Messages，执行适用的 L1 接口与能力检测。证据充足时通过，有矛盾或证据不足时暂无法确定；单次结果不能证明模型身份。</p>
+        </article>
+        <article class="faq-item">
+          <h3><span class="faq-q">Q3</span> 测试安全吗？我的 API Key 会被平台记录或泄露吗？</h3>
+          <p>完全安全。平台严格遵循“密钥零留存（Zero Retention）”原则，API Key 仅在单次异步检测内存生命周期中使用，绝不入库、不写日志、不通过 URL 传递。同时我们强烈建议用户使用临时、低配额的测试 Key，检测完成后可在渠道后台随时撤销删除。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>模型检测站</strong><span>独立的第三方中转站检测平台 · 公信力中枢</span></div>
+    <p><a href="https://github.com/dufeisolo/model-check-core" target="_blank" rel="noopener noreferrer">GitHub 开源核心</a> · fusuzhenxin.github.io/relay-model-check<br>© 2026 Model Check</p>
+  </footer>
+
+
+  
+  
+  
+  
+
+<script src="js/shared.js" data-root=""></script><aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-model-check/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>
